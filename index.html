@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do App</title>
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+
+    .container {
+      width: 350px;
+      margin: 0 auto;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+    }
+
+    #taskList {
+      list-style: none;
+      padding: 0;
+    }
+
+    #taskList li {
+      padding: 8px 10px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .close {
+      color: red;
+      float: right;
+      cursor: pointer;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .edit-btn {
+      background-color: white;
+      color: #333;
+      border: 1px solid #ccc;
+      padding: 3px 6px;
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      background-color: white;
+      color: #333;
+      border: 1px solid #ccc;
+      padding: 3px 6px;
+      cursor: pointer;
+    }
+
+    .edit-btn:hover,
+    .delete-btn:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>My To-Do List</h2>
+    <input type="text" id="newTask" placeholder="Add a new task...">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById('newTask');
+      const taskText = input.value.trim();
+
+      if (!taskText) {
+        alert('Please enter a task!');
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="task-text" onclick="toggleComplete(this)">${taskText}</span>
+        <div class="actions">
+          <button class="edit-btn" onclick="editTask(this)">Edit</button>
+          <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+        </div>
+      `;
+
+      document.getElementById('taskList').appendChild(li);
+      input.value = '';
+      input.focus();
+    }
+
+    function deleteTask(button) {
+      const li = button.closest('li');
+      li.remove();
+    }
+
+    function editTask(button) {
+      const li = button.closest('li');
+      const taskSpan = li.querySelector('.task-text');
+      const newText = prompt('Edit your task:', taskSpan.textContent);
+
+      if (newText && newText.trim() !== '') {
+        taskSpan.textContent = newText.trim();
+      }
+    }
+
+    function toggleComplete(span) {
+      const li = span.closest('li');
+      li.classList.toggle('completed');
+    }
+  </script>
+</body>
+</html>
